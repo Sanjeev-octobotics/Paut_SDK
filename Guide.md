@@ -174,3 +174,29 @@ Current status from verification:
 - Real-hardware connect still depends on environment/runtime setup (`CfgKernel.txt`, SDK runtime availability).
 
 ```
+======================================================================================
+From your current setup:
+
+```bash
+# 1) Build once
+mkdir -p /tmp/aos_sdk_hal_build
+cd /tmp/aos_sdk_hal_build
+cmake /home/octo/Github/Linux_SDK/SDK_paut_testing_v2/POC
+cmake --build . -j2
+```
+
+Run `in-process` simulator (default):
+```bash
+cd /tmp/aos_sdk_hal_build
+./aos_sdk_hal_demo
+```
+
+Run `UDP` simulator:
+```bash
+cd /tmp/aos_sdk_hal_build
+POC_SIM_TRANSPORT=udp ./aos_sdk_hal_demo
+```
+
+Optional check (to verify which mode is active):
+- default run should show `Simulation started: 1`
+- UDP run should also show `Simulation started: 1` on a normal host; if it fails, you’ll see structured error output (`Error type/code/message`) printed by the app.
